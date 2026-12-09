@@ -17,6 +17,155 @@
             <Setter Property="Background" Value="White"/>
             <Setter Property="BorderBrush" Value="#E2E8F0"/>
             <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="InputBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost"
+              Margin="0"
+              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="InputBorder"
+                                        Property="BorderBrush"
+                                        Value="#2563EB"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="InputBorder"
+                                        Property="Background"
+                                        Value="#F1F5F9"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Visible-password TextBox: same look as InputStyle, with room on the right for the eye button -->
+        <Style x:Key="PasswordTextInputStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="InputBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost"
+              Margin="0,0,44,0"
+              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="InputBorder"
+                                        Property="BorderBrush"
+                                        Value="#2563EB"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="InputBorder"
+                                        Property="Background"
+                                        Value="#F1F5F9"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PasswordInputStyle" TargetType="PasswordBox">
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border x:Name="PasswordBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost"
+              Margin="0,0,44,0"
+              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="PasswordBorder"
+                                        Property="BorderBrush"
+                                        Value="#2563EB"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="PasswordBorder"
+                                        Property="Background"
+                                        Value="#F1F5F9"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Eye toggle button -->
+        <Style x:Key="ShowPasswordToggleStyle" TargetType="ToggleButton">
+            <Setter Property="Width" Value="38"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,4,0"/>
+            <Setter Property="Content" Value="&#xE7B3;"/>
+            <Setter Property="ToolTip" Value="Show password"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="ToggleBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ToggleBorder"
+                                        Property="Background"
+                                        Value="#F1F5F9"/>
+                                <Setter Property="Foreground" Value="#2563EB"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="Foreground" Value="#2563EB"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Content" Value="&#xED1A;"/>
+                    <Setter Property="ToolTip" Value="Hide password"/>
+                </Trigger>
+            </Style.Triggers>
         </Style>
 
         <Style x:Key="LoginButtonStyle" TargetType="Button">
@@ -27,6 +176,35 @@
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#1D4ED8"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#1E40AF"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#94A3B8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
         <Style x:Key="ForgotPasswordStyle" TargetType="Button">
@@ -49,14 +227,12 @@
         </Grid.ColumnDefinitions>
 
         <Grid Grid.Column="0" ClipToBounds="True">
-
-            <Image Source="/Assets/STI College Caloocan.jpg" Stretch="UniformToFill"/>
-
+            <Image Source="/Assets/STI College Caloocan.jpg"
+                   Stretch="UniformToFill"/>
 
             <Border>
                 <Border.Background>
-                    <LinearGradientBrush StartPoint="0.5,0"
-                                         EndPoint="0.5,1">
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
                         <GradientStop Color="#4017254D" Offset="0"/>
                         <GradientStop Color="#8017254D" Offset="0.35"/>
                         <GradientStop Color="#E617254D" Offset="0.7"/>
@@ -66,21 +242,17 @@
             </Border>
 
             <Grid Margin="55">
-
                 <StackPanel VerticalAlignment="Center">
 
-                    <Border Height="58"
-                            CornerRadius="14"
-                            Background="#2563EB"
+                    <Border Height="80"
+                            Width="120"
+                            Background="White"
                             HorizontalAlignment="Left"
-                            Padding="20,0">
-
-                        <TextBlock Text="STI LOGO"
-                                   FontSize="30"
-                                   FontWeight="Bold"
-                                   Foreground="White"
-                                   VerticalAlignment="Center"
-                                   HorizontalAlignment="Center"/>
+                            ClipToBounds="True">
+                        <Image Source="pack://application:,,,/Assets/STI%20College%20Caloocan%20Logo.jpg"
+                               Stretch="Fill"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
                     </Border>
 
                     <TextBlock Text="STI College Caloocan Campus Equipment and Issue Reports"
@@ -106,7 +278,6 @@
                             CornerRadius="12"
                             Padding="18"
                             Margin="0,45,0,0">
-
                         <StackPanel>
                             <TextBlock Text="ADMINISTRATOR ACCESS"
                                        FontSize="11"
@@ -119,21 +290,17 @@
                                        TextWrapping="Wrap"
                                        Margin="0,8,0,0"/>
                         </StackPanel>
-
                     </Border>
-
                 </StackPanel>
 
                 <TextBlock Text="© 2026 Campus Equipment Management System"
                            Foreground="#CBD5E1"
                            FontSize="11"
                            VerticalAlignment="Bottom"/>
-
             </Grid>
         </Grid>
 
         <Grid Grid.Column="1" Margin="65,45">
-
             <StackPanel VerticalAlignment="Center">
 
                 <TextBlock Text="Welcome back"
@@ -151,22 +318,47 @@
                            Foreground="#334155"
                            Margin="0,0,0,9"/>
 
-                <TextBox x:Name="UsernameTextBox"
-                         Style="{StaticResource InputStyle}"/>
+                <Grid>
+                    <TextBox x:Name="UsernameTextBox"
+                             Style="{StaticResource InputStyle}"
+                             TextChanged="UsernameTextBox_TextChanged"/>
+
+                    <TextBlock x:Name="UsernamePlaceholder"
+                               Text="Enter your username"
+                               Foreground="#94A3B8"
+                               FontSize="14"
+                               Margin="13,0,0,0"
+                               VerticalAlignment="Center"
+                               IsHitTestVisible="False"/>
+                </Grid>
 
                 <TextBlock Text="Password"
                            FontWeight="SemiBold"
                            Foreground="#334155"
                            Margin="0,22,0,9"/>
 
-                <PasswordBox x:Name="PasswordInput"
-                             Height="46"
-                             Padding="12,0"
-                             VerticalContentAlignment="Center"
-                             FontSize="14"
-                             Background="White"
-                             BorderBrush="#E2E8F0"
-                             BorderThickness="1"/>
+                <Grid>
+                    <PasswordBox x:Name="PasswordInput"
+                                 Style="{StaticResource PasswordInputStyle}"
+                                 PasswordChanged="PasswordInput_PasswordChanged"/>
+
+                    <TextBox x:Name="PasswordVisibleTextBox"
+                             Style="{StaticResource PasswordTextInputStyle}"
+                             Visibility="Collapsed"
+                             TextChanged="PasswordVisibleTextBox_TextChanged"/>
+
+                    <TextBlock x:Name="PasswordPlaceholder"
+                               Text="Enter your password"
+                               Foreground="#94A3B8"
+                               FontSize="14"
+                               Margin="13,0,0,0"
+                               VerticalAlignment="Center"
+                               IsHitTestVisible="False"/>
+
+                    <ToggleButton x:Name="ShowPasswordToggle"
+                                  Style="{StaticResource ShowPasswordToggleStyle}"
+                                  Click="ShowPasswordToggle_Click"/>
+                </Grid>
 
                 <Button x:Name="ForgotPasswordButton"
                         Content="Forgot password?"
@@ -192,9 +384,7 @@
                            FontSize="12"
                            HorizontalAlignment="Center"
                            Margin="0,25,0,0"/>
-
             </StackPanel>
-
         </Grid>
     </Grid>
 </Window>

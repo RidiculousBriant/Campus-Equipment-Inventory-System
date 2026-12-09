@@ -11,6 +11,7 @@ namespace STI_College_Equipment_Inventory_and_Issue_Report.Models
         [BsonId]
         [BsonRepresentation(BsonType.ObjectId)]
         public string? Id { get; set; }
+        public string EquipmentName { get; set; } = string.Empty;
         public int EquipmentID { get; set; }
         public string UserName { get; set; } = string.Empty;
         public string Action { get; set; } = string.Empty;

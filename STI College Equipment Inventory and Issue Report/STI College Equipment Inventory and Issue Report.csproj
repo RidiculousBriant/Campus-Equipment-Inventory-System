@@ -10,15 +10,21 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Assets\STI College Caloocan Logo.jpg" />
     <None Remove="Assets\STI College Caloocan.jpg" />
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+    <PackageReference Include="MahApps.Metro.IconPacks.Lucide" Version="6.2.1" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
     <PackageReference Include="MongoDB.Driver" Version="3.14.1" />
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Assets\STI College Caloocan Logo.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Assets\STI College Caloocan.jpg">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>

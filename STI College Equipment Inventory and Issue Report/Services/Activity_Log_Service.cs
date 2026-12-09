@@ -1,9 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Runtime.InteropServices;
-using System.Text;
+﻿using System.Collections.Generic;
+using System.Threading.Tasks;
 
 using MongoDB.Driver;
+
 using STI_College_Equipment_Inventory_and_Issue_Report.Models;
 
 namespace STI_College_Equipment_Inventory_and_Issue_Report.Services
@@ -23,13 +22,13 @@ namespace STI_College_Equipment_Inventory_and_Issue_Report.Services
             logs = database.GetCollection<Activity_Log>("ActivityLogs");
         }
 
-        // Create a new activity log
+        // Add activity log directly to MongoDB
         public async Task AddLogAsync(Activity_Log log)
         {
             await logs.InsertOneAsync(log);
         }
 
-        // Retrieve all activity logs
+        // Get all activity logs
         public async Task<List<Activity_Log>> GetAllLogsAsync()
         {
             return await logs
